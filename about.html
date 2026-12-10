@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | SENAM JUNIOR SCHOOL</title>
+    <meta name="description" content="Learn about SENAM JUNIOR SCHOOL, Nyenga, our mission, vision and commitment to quality education.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --senam-green: #174d35;
+            --senam-dark: #103824;
+            --senam-gold: #d9a72e;
+            --senam-light: #f5f8f4;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .topbar {
+            background: var(--senam-dark);
+        }
+
+        .school-motto {
+            color: var(--senam-gold);
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .brand-logo {
+            background: transparent !important;
+            width: 58px;
+            height: 58px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .brand {
+            align-items: center;
+        }
+
+        .brand h2 {
+            color: var(--senam-green);
+            margin-bottom: 0;
+        }
+
+        .page-hero {
+            background:
+                linear-gradient(90deg, rgba(10, 48, 31, .94), rgba(10, 48, 31, .68)),
+                url("images/senam-pupils-2.jpg") center/cover no-repeat;
+            color: white;
+            padding: 90px 0;
+        }
+
+        .page-hero h1 {
+            color: white;
+        }
+
+        .page-hero p {
+            color: #f0f0f0;
+            max-width: 650px;
+        }
+
+        .section-padding {
+            padding-top: 75px;
+            padding-bottom: 75px;
+        }
+
+        .welcome-grid,
+        .why-grid {
+            align-items: center;
+            gap: 45px;
+        }
+
+        .welcome-image {
+            position: relative;
+        }
+
+        .welcome-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0,0,0,.16);
+            transition: transform .4s ease, box-shadow .4s ease;
+        }
+
+        .welcome-image img:hover {
+            transform: scale(1.025);
+            box-shadow: 0 20px 40px rgba(0,0,0,.22);
+        }
+
+        .welcome-text h2 span {
+            color: var(--senam-green);
+        }
+
+        .welcome-text p,
+        .why-grid p {
+            line-height: 1.8;
+        }
+
+        .about-values {
+            background: var(--senam-light);
+        }
+
+        .value-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px 24px;
+            border-bottom: 4px solid var(--senam-gold);
+            box-shadow: 0 8px 25px rgba(0,0,0,.07);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(0,0,0,.12);
+        }
+
+        .value-card h3 {
+            color: var(--senam-green);
+        }
+
+        .academic-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .about-highlight {
+            background: var(--senam-green);
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0,0,0,.12);
+        }
+
+        .about-highlight h3 {
+            color: var(--senam-gold);
+            margin-bottom: 22px;
+        }
+
+        .about-point {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,.16);
+        }
+
+        .about-point:last-child {
+            border-bottom: none;
+        }
+
+        .about-second-photo {
+            margin-top: 30px;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+
+        .about-second-photo img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 16px;
+            transition: transform .4s ease;
+        }
+
+        .about-second-photo img:hover {
+            transform: scale(1.04);
+        }
+
+        .admission-banner {
+            background: var(--senam-dark);
+            color: white;
+        }
+
+        .admission-banner h2 {
+            color: white;
+        }
+
+        .admission-banner p {
+            color: #eeeeee;
+        }
+
+        .btn-gold {
+            background: var(--senam-gold);
+            color: #172b20;
+            font-weight: 700;
+        }
+
+        .footer {
+            background: #102d20;
+        }
+
+        .footer-brand h2,
+        .footer-brand small {
+            color: white;
+        }
+
+        .footer-brand .brand-logo {
+            background: white !important;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .page-hero {
+                padding: 65px 0;
+            }
+
+            .section-padding {
+                padding-top: 50px;
+                padding-bottom: 50px;
+            }
+
+            .welcome-image img {
+                height: 300px;
+            }
+
+            .about-highlight {
+                padding: 25px 20px;
+            }
+
+            .school-motto {
+                display: block;
+                margin-top: 5px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="container topbar-content">
+        <span>📍 Nyenga Trading Centre, Buikwe District</span>
+        <span class="school-motto">Promoting a Culture of Excellence</span>
+    </div>
+</div>
+
+<header class="header">
+    <div class="container nav">
+        <a href="index.html" class="brand">
+            <div class="brand-logo">
+                <img src="images/senambadge.png" alt="Senam Junior School badge">
+            </div>
+            <div>
+                <h2>SENAM</h2>
+                <small>JUNIOR SCHOOL</small>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">☰</button>
+
+        <nav id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About Us</a>
+            <a href="academics.html">Academics</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="application.html" class="nav-apply">Apply Now ↗</a>
+        </nav>
+    </div>
+</header>
+
+<section class="page-hero">
+    <div class="container">
+        <span>GET TO KNOW US</span>
+        <h1>About SENAM JUNIOR SCHOOL</h1>
+        <p>Discover our commitment to nurturing young minds and building bright futures.</p>
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> / About Us
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container welcome-grid">
+
+        <div class="welcome-image">
+            <img src="images/senam-pupils-1.jpg"
+                 alt="Learners of SENAM JUNIOR SCHOOL">
+        </div>
+
+        <div class="welcome-text">
+            <span class="section-tag">WHO WE ARE</span>
+            <h2>Welcome to <span>SENAM JUNIOR SCHOOL</span></h2>
+
+            <p>
+                SENAM JUNIOR SCHOOL is a learning institution located
+                in Nyenga Trading Centre, Buikwe District, Central Uganda.
+            </p>
+
+            <p>
+                We are committed to nurturing learners through quality
+                education, discipline, creativity and practical learning.
+                We believe every child has potential that deserves
+                to be discovered and developed.
+            </p>
+
+            <p>
+                Our aim is to prepare learners with the knowledge,
+                skills and values they need to face the future with
+                confidence.
+            </p>
+
+            <p class="school-motto">
+                Promoting a Culture of Excellence.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="about-values section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">OUR FOUNDATION</span>
+            <h2>Our Vision, Mission and Values</h2>
+            <p>The principles that guide our educational journey.</p>
+        </div>
+
+        <div class="values-grid">
+
+            <div class="value-card">
+                <div class="academic-icon">🌟</div>
+                <h3>Our Vision</h3>
+                <p>
+                    To nurture confident, responsible and knowledgeable
+                    learners who can contribute positively to society.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <div class="academic-icon">🎯</div>
+                <h3>Our Mission</h3>
+                <p>
+                    To provide quality education in a supportive
+                    environment that promotes academic excellence,
+                    discipline and personal development.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <div class="academic-icon">🤝</div>
+                <h3>Our Values</h3>
+                <p>
+                    Excellence, integrity, respect, teamwork,
+                    responsibility, creativity and discipline.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container why-grid">
+
+        <div>
+            <span class="section-tag">OUR COMMITMENT</span>
+            <h2>More Than Just a Place to Learn</h2>
+
+            <p>
+                Education is not only about passing examinations.
+                It is also about developing the character, confidence
+                and practical abilities of every learner.
+            </p>
+
+            <p>
+                At SENAM JUNIOR SCHOOL, we value the partnership
+                between parents, teachers and learners in creating
+                a successful educational experience.
+            </p>
+
+            <a href="admissions.html" class="text-link">
+                Explore Admissions →
+            </a>
+
+            <div class="about-second-photo">
+                <img src="images/senam-pupils-2.jpg"
+                     alt="SENAM JUNIOR SCHOOL pupils">
+            </div>
+        </div>
+
+        <div class="about-highlight">
+            <h3>Our Educational Focus</h3>
+
+            <div class="about-point">✓ Quality teaching and learning</div>
+            <div class="about-point">✓ Discipline and good character</div>
+            <div class="about-point">✓ Sports and co-curricular activities</div>
+            <div class="about-point">✓ Creativity and practical skills</div>
+            <div class="about-point">✓ Parent and school partnership</div>
+        </div>
+
+    </div>
+</section>
+
+<section class="admission-banner">
+    <div class="container admission-content">
+        <div>
+            <span class="section-tag">JOIN OUR SCHOOL</span>
+            <h2>Be Part of the SENAM Family.</h2>
+            <p>Take the first step towards your child's educational journey.</p>
+        </div>
+        <a href="application.html" class="btn btn-gold">
+            Apply for Admission →
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container footer-grid">
+
+        <div>
+            <div class="brand footer-brand">
+                <div class="brand-logo">
+                    <img src="images/senambadge.png"
+                         alt="Senam Junior School badge">
+                </div>
+                <div>
+                    <h2>SENAM</h2>
+                    <small>JUNIOR SCHOOL</small>
+                </div>
+            </div>
+            <p>Inspiring young minds and building bright futures through quality education.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="academics.html">Academics</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="application.html">Apply Online</a>
+        </div>
+
+        <div>
+            <h3>Location</h3>
+            <p>Nyenga Trading Centre</p>
+            <p>Buikwe District, Uganda</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © <span id="year"></span> SENAM JUNIOR SCHOOL. All Rights Reserved.
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

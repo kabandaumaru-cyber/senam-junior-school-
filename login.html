@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Login | SENAM JUNIOR SCHOOL</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-container {
+            max-width: 450px;
+            margin: 60px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.08);
+        }
+        .login-container h2 {
+            color: #174d32;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .login-container p {
+            text-align: center;
+            color: #666;
+        }
+        .login-container input {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+        .login-container button {
+            width: 100%;
+            padding: 14px;
+            background: #174d32;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        #loginMessage {
+            margin-top: 15px;
+            color: #b42318;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>SENAM JUNIOR SCHOOL</h2>
+    <p>Administrator Login</p>
+
+    <form id="loginForm">
+        <input type="email" id="email"
+            placeholder="Administrator email" required>
+
+        <input type="password" id="password"
+            placeholder="Password" required>
+
+        <button type="submit" id="loginButton">Login</button>
+
+        <p id="loginMessage"></p>
+    </form>
+</div>
+
+<script type="module">
+import { auth } from "./firebase.js";
+import {
+    signInWithEmailAndPassword,
+    signOut
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+const adminEmail = "senamcosch@gmail.com";
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("loginMessage");
+    const button = document.getElementById("loginButton");
+
+    button.disabled = true;
+    button.textContent = "Signing in...";
+    message.textContent = "";
+
+    try {
+        const result = await signInWithEmailAndPassword(auth, email, password);
+
+        if (result.user.email.toLowerCase() !== adminEmail) {
+            await signOut(auth);
+            throw new Error("This account is not authorised as a school administrator.");
+        }
+
+        window.location.href = "admin.html";
+
+    } catch (error) {
+        message.textContent = error.message;
+        button.disabled = false;
+        button.textContent = "Login";
+    }
+});
+</script>
+
+</body>
+</html>

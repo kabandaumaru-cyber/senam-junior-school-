@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admissions | SENAM JUNIOR SCHOOL</title>
+
+    <meta name="description" content="Apply for admission at SENAM JUNIOR SCHOOL, Nyenga, Buikwe District.">
+
+    <meta name="theme-color" content="#174d35">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --senam-green: #174d35;
+            --senam-dark: #103824;
+            --senam-gold: #d9a72e;
+            --senam-light: #f5f8f4;
+        }
+
+        .admission-payment {
+            background: var(--senam-light);
+            padding: 65px 0;
+        }
+
+        .payment-card {
+            max-width: 750px;
+            margin: 30px auto 0;
+            background: white;
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.08);
+            border-top: 5px solid var(--senam-gold);
+        }
+
+        .payment-card h3 {
+            color: var(--senam-green);
+            margin-bottom: 18px;
+        }
+
+        .payment-amount {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--senam-green);
+            margin: 15px 0;
+        }
+
+        .payment-detail {
+            padding: 13px 0;
+            border-bottom: 1px solid #e7ece7;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .payment-detail strong {
+            color: var(--senam-dark);
+        }
+
+        .payment-warning {
+            background: #fff5dc;
+            border-left: 4px solid var(--senam-gold);
+            padding: 17px;
+            border-radius: 8px;
+            margin-top: 22px;
+            line-height: 1.7;
+        }
+
+        .contact-information {
+            padding: 65px 0;
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .contact-info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 6px 22px rgba(0,0,0,.06);
+            text-align: center;
+        }
+
+        .contact-info-card h3 {
+            color: var(--senam-green);
+        }
+
+        .contact-info-card a {
+            color: var(--senam-green);
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 8px;
+            background: var(--senam-green);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .social-links a:hover {
+            background: var(--senam-gold);
+            color: var(--senam-dark);
+        }
+
+        .school-motto {
+            color: var(--senam-gold);
+            font-weight: 700;
+        }
+
+        .admission-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--senam-green);
+        }
+
+        .admission-brand img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .admission-brand h2 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .admission-brand small {
+            display: block;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .admission-footer {
+            background: var(--senam-dark);
+            color: white;
+            padding: 45px 0 15px;
+        }
+
+        .admission-footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .admission-footer h3 {
+            color: var(--senam-gold);
+        }
+
+        .admission-footer a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin: 9px 0;
+        }
+
+        .admission-footer a:hover {
+            color: var(--senam-gold);
+        }
+
+        .admission-copyright {
+            border-top: 1px solid rgba(255,255,255,.15);
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 18px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .payment-card {
+                padding: 22px 17px;
+            }
+
+            .payment-amount {
+                font-size: 27px;
+            }
+
+            .admission-brand img {
+                width: 48px;
+                height: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-content">
+
+        <a href="index.html" class="admission-brand">
+            <img src="images/senambadge.png" alt="Senam Junior School badge">
+            <div>
+                <h2>SENAM</h2>
+                <small>JUNIOR SCHOOL</small>
+            </div>
+        </a>
+
+        <button id="menuToggle" aria-label="Open menu"
+        aria-expanded="false">☰</button>
+
+        <nav id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="academics.html">Academics</a>
+            <a href="admissions.html" class="active">Admissions</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="application.html" class="nav-apply">Apply Now ↗</a>
+        </nav>
+
+    </div>
+</header>
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">JOIN OUR SCHOOL</p>
+        <h1>Admissions</h1>
+        <p>Give your child an opportunity to learn, grow and achieve excellence.</p>
+        <p class="school-motto">Promoting a Culture of Excellence</p>
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> / Admissions
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">WELCOME TO SENAM</p>
+            <h2>Start Your Child's Journey With Us</h2>
+            <p>
+                SENAM JUNIOR SCHOOL welcomes applications from parents
+                and guardians seeking a supportive learning environment
+                for their children.
+            </p>
+        </div>
+
+        <div class="admission-grid">
+
+            <div class="admission-card">
+                <span>01</span>
+                <h3>Choose a Class</h3>
+                <p>We offer Day Care, Nursery and Primary education up to P.7.</p>
+            </div>
+
+            <div class="admission-card">
+                <span>02</span>
+                <h3>Submit an Application</h3>
+                <p>Complete our online application form with the child's details.</p>
+            </div>
+
+            <div class="admission-card">
+                <span>03</span>
+                <h3>School Review</h3>
+                <p>Our admissions team will review the application and contact you.</p>
+            </div>
+
+            <div class="admission-card">
+                <span>04</span>
+                <h3>Admission Confirmation</h3>
+                <p>Successful applicants will receive further admission guidance.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section admission-highlight">
+    <div class="container admission-columns">
+
+        <div>
+            <p class="eyebrow">AVAILABLE CLASSES</p>
+            <h2>Find the Right Class for Your Child</h2>
+
+            <ul class="class-list">
+                <li>Day Care</li>
+                <li>Baby Class</li>
+                <li>Middle Class</li>
+                <li>Top Class</li>
+                <li>Primary One to Primary Seven</li>
+            </ul>
+        </div>
+
+        <div class="admission-note">
+            <h3>Ready to Apply?</h3>
+            <p>
+                Begin your child's admission process by completing
+                our online application form.
+            </p>
+
+            <a href="application.html" class="btn btn-primary">
+                Apply Online →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section class="admission-payment">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">ADMISSION PAYMENT</p>
+            <h2>Admission Fee</h2>
+            <p>Follow the payment details below when paying the admission fee.</p>
+        </div>
+
+        <div class="payment-card">
+
+            <h3>SENAM JUNIOR SCHOOL</h3>
+
+            <p>Admission application fee</p>
+
+            <div class="payment-amount">UGX 10,000</div>
+
+            <div class="payment-detail">
+                <span>Payment method</span>
+                <strong>Mobile Money</strong>
+            </div>
+
+            <div class="payment-detail">
+                <span>Mobile Money number</span>
+                <strong>0772695617</strong>
+            </div>
+
+            <div class="payment-detail">
+                <span>Registered account name</span>
+                <strong>Ssemuyagga Richard</strong>
+            </div>
+
+            <div class="payment-warning">
+                <strong>IMPORTANT PAYMENT NOTICE</strong><br>
+                Before confirming your payment, please check that the
+                registered Mobile Money account name is
+                <strong>Ssemuyagga Richard</strong> and the number is
+                <strong>0772695617</strong>.
+
+                <br><br>
+
+                If the displayed name does not match, do not proceed.
+                Contact the school administration for assistance.
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="contact-information">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">NEED HELP?</p>
+            <h2>Talk to Our Admissions Team</h2>
+            <p>
+                Visit SENAM JUNIOR SCHOOL in Nyenga Trading Centre,
+                Buikwe District, along Jinja Road.
+            </p>
+        </div>
+
+        <div class="contact-info-grid">
+
+            <div class="contact-info-card">
+                <h3>☎ Telephone</h3>
+                <p>
+                    <a href="tel:0772695617">0772695617</a>
+                </p>
+            </div>
+
+            <div class="contact-info-card">
+                <h3>✉ Email Us</h3>
+                <p>
+                    <a href="mailto:senamcosch@gmail.com">
+                        senamcosch@gmail.com
+                    </a>
+                </p>
+            </div>
+
+            <div class="contact-info-card">
+                <h3>📍 Location</h3>
+                <p>Nyenga Trading Centre,<br>Buikwe District, Uganda.</p>
+            </div>
+
+        </div>
+
+        <div class="section-heading" style="margin-top:45px;">
+            <p class="eyebrow">STAY CONNECTED</p>
+            <h2>Follow SENAM JUNIOR SCHOOL</h2>
+            <p>Follow us on social media for school news, activities and updates.</p>
+
+            <div class="social-links">
+                <a href="https://www.tiktok.com/@senam.junior.scho"
+                   target="_blank" rel="noopener noreferrer">
+                    TikTok ↗
+                </a>
+
+                <a href="https://www.youtube.com/@SENAMJUNIORSCHOOL"
+                   target="_blank" rel="noopener noreferrer">
+                    YouTube ↗
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="admission-footer">
+    <div class="container">
+
+        <div class="admission-footer-grid">
+
+            <div>
+                <div class="admission-brand">
+                    <img src="images/senambadge.png" alt="Senam Junior School badge">
+                    <div>
+                        <h2>SENAM</h2>
+                        <small>JUNIOR SCHOOL</small>
+                    </div>
+                </div>
+                <p>Inspiring young minds and building bright futures.</p>
+                <p class="school-motto">Promoting a Culture of Excellence</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="academics.html">Academics</a>
+                <a href="application.html">Apply Online</a>
+            </div>
+
+            <div>
+                <h3>Contact Us</h3>
+                <a href="tel:0772695617">☎ 0772695617</a>
+                <a href="mailto:senamcosch@gmail.com">✉ senamcosch@gmail.com</a>
+                <p>Nyenga Trading Centre, Buikwe District, Uganda.</p>
+            </div>
+
+            <div>
+                <h3>Follow Senam</h3>
+                <a href="https://www.tiktok.com/@senam.junior.scho"
+                   target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+                <a href="https://www.youtube.com/@SENAMJUNIORSCHOOL"
+                   target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+            </div>
+
+        </div>
+
+        <div class="admission-copyright">
+            © <span id="year"></span> SENAM JUNIOR SCHOOL. All rights reserved.
+        </div>
+
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

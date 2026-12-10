@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academics | SENAM JUNIOR SCHOOL</title>
+<meta name="description" content="Explore Day Care, Nursery and Primary education programmes at SENAM JUNIOR SCHOOL, Nyenga, Buikwe District.">
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+    --senam-green: #174d32;
+    --senam-dark: #103522;
+    --senam-gold: #d6a638;
+    --senam-light: #f5f8f4;
+}
+
+.topbar-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.brand-logo {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.academic-page-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.academic-detail {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.academic-detail:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.13);
+}
+
+.academic-detail img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.academic-detail-content {
+    padding: 25px;
+}
+
+.academic-level,
+.section-tag {
+    color: var(--senam-gold);
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    font-size: 12px;
+}
+
+.academic-detail-content h2 {
+    color: var(--senam-green);
+    margin: 12px 0;
+}
+
+.academic-detail-content p {
+    line-height: 1.8;
+    color: #555;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--senam-green);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.text-link:hover {
+    color: #b88720;
+}
+
+.academics {
+    background: var(--senam-light);
+}
+
+.academic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.academic-card {
+    background: white;
+    border-radius: 14px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+.academic-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.academic-card h3 {
+    color: var(--senam-green);
+}
+
+.academic-card p {
+    color: #555;
+    line-height: 1.7;
+}
+
+.school-motto {
+    color: var(--senam-gold);
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.footer-contact a,
+.footer-social a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    margin: 9px 0;
+}
+
+.footer-contact a:hover,
+.footer-social a:hover {
+    color: var(--senam-gold);
+}
+
+.footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.admission-banner {
+    background: var(--senam-green);
+    color: white;
+}
+
+.admission-banner h2 {
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .topbar-content {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .academic-detail img {
+        height: 200px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="container topbar-content">
+        <span>📍 Nyenga Trading Centre, Buikwe District</span>
+        <span>Promoting a Culture of Excellence</span>
+    </div>
+</div>
+
+<header class="header">
+    <div class="container nav">
+        <a href="index.html" class="brand">
+            <div class="brand-logo">
+                <img src="images/senambadge.png" alt="Senam Junior School badge">
+            </div>
+            <div>
+                <h2>SENAM</h2>
+                <small>JUNIOR SCHOOL</small>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation menu" aria-expanded="false">☰</button>
+
+        <nav id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="academics.html" class="active">Academics</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="application.html" class="nav-apply">Apply Now ↗</a>
+        </nav>
+    </div>
+</header>
+
+<section class="page-hero">
+    <div class="container">
+        <span>LEARNING AND DEVELOPMENT</span>
+        <h1>Our Academic Programmes</h1>
+        <p>Providing quality education at every stage of a child's development.</p>
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> / Academics
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">OUR SCHOOL SECTIONS</span>
+            <h2>Learning for Every Age</h2>
+            <p>We support learners from their earliest years through primary education.</p>
+        </div>
+
+        <div class="academic-page-grid">
+
+            <article class="academic-detail">
+                <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800"
+                alt="Young children learning">
+                <div class="academic-detail-content">
+                    <span class="academic-level">EARLY CHILDHOOD</span>
+                    <h2>Day Care</h2>
+                    <p>
+                        A caring and welcoming environment where young children
+                        begin exploring, interacting and developing essential
+                        early skills through guided play and discovery.
+                    </p>
+                    <a href="application.html" class="text-link">
+                        Enquire About Admission →
+                    </a>
+                </div>
+            </article>
+
+            <article class="academic-detail">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800"
+                alt="Nursery learners">
+                <div class="academic-detail-content">
+                    <span class="academic-level">EARLY LEARNING</span>
+                    <h2>Nursery Section</h2>
+                    <p>
+                        We encourage language development, early numeracy,
+                        creativity, social interaction and readiness for
+                        primary education in a supportive environment.
+                    </p>
+                    <a href="application.html" class="text-link">
+                        Enquire About Admission →
+                    </a>
+                </div>
+            </article>
+
+            <article class="academic-detail">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800"
+                alt="Primary school pupils">
+                <div class="academic-detail-content">
+                    <span class="academic-level">PRIMARY EDUCATION</span>
+                    <h2>Primary Section</h2>
+                    <p>
+                        Our Primary One to Primary Seven programme develops
+                        literacy, numeracy, scientific understanding,
+                        problem-solving and essential life skills.
+                    </p>
+                    <a href="application.html" class="text-link">
+                        Enquire About Admission →
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="academics section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">OUR APPROACH</span>
+            <h2>Beyond the Classroom</h2>
+            <p>We encourage learners to develop talents and practical abilities.</p>
+        </div>
+
+        <div class="academic-grid">
+
+            <div class="academic-card">
+                <div class="academic-icon">⚽</div>
+                <h3>Sports and Games</h3>
+                <p>
+                    Developing teamwork, confidence, fitness and discipline
+                    through sports and recreational activities.
+                </p>
+            </div>
+
+            <div class="academic-card">
+                <div class="academic-icon">🎭</div>
+                <h3>Music and Drama</h3>
+                <p>
+                    Giving learners opportunities to express themselves
+                    creatively and build confidence.
+                </p>
+            </div>
+
+            <div class="academic-card">
+                <div class="academic-icon">🧮</div>
+                <h3>Practical Learning</h3>
+                <p>
+                    Encouraging pupils to apply classroom knowledge
+                    to everyday situations and real-life challenges.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="admission-banner">
+    <div class="container admission-content">
+        <div>
+            <span class="section-tag">JOIN SENAM</span>
+            <h2>Start Your Child's Learning Journey.</h2>
+            <p>Explore our admission opportunities and apply online.</p>
+        </div>
+        <a href="application.html" class="btn btn-gold">Apply Now →</a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container footer-grid">
+
+        <div>
+            <div class="brand footer-brand">
+                <div class="brand-logo">
+                    <img src="images/senambadge.png" alt="Senam Junior School badge">
+                </div>
+                <div>
+                    <h2>SENAM</h2>
+                    <small>JUNIOR SCHOOL</small>
+                </div>
+            </div>
+            <p>Inspiring young minds and building bright futures.</p>
+            <p class="school-motto">Promoting a Culture of Excellence</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="application.html">Apply Online</a>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <p>📍 Nyenga Trading Centre, Buikwe District, Uganda</p>
+            <a href="tel:0772695617">☎ 0772695617</a>
+            <a href="mailto:senamcosch@gmail.com">✉ senamcosch@gmail.com</a>
+        </div>
+
+        <div class="footer-social">
+            <h3>Follow Senam</h3>
+            <a href="https://www.tiktok.com/@senam.junior.scho"
+            target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+            <a href="https://www.youtube.com/@SENAMJUNIORSCHOOL"
+            target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © <span id="year"></span> SENAM JUNIOR SCHOOL. All Rights Reserved.
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

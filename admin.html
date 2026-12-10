@@ -1,0 +1,924 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | SENAM JUNIOR SCHOOL</title>
+    <meta name="theme-color" content="#174d32">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --senam-green: #174d32;
+            --senam-dark: #103923;
+            --senam-gold: #d5a52b;
+            --page-bg: #f4f7f4;
+            --text: #26352c;
+            --muted: #718078;
+            --border: #e5ebe6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--page-bg);
+            color: var(--text);
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-header {
+            background: linear-gradient(120deg, var(--senam-dark), var(--senam-green));
+            color: white;
+            padding: 20px 0;
+            border-bottom: 4px solid var(--senam-gold);
+        }
+
+        .admin-header .container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .school-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .school-brand img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .school-brand h2 {
+            margin: 0;
+            font-size: 21px;
+            letter-spacing: .5px;
+        }
+
+        .school-brand p {
+            margin: 6px 0 0;
+            font-size: 13px;
+            opacity: .85;
+        }
+
+        .logout-button {
+            background: white;
+            color: var(--senam-green);
+            border: none;
+            padding: 11px 19px;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: #f5e7bd;
+        }
+
+        .dashboard {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .welcome-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .welcome-section h1 {
+            color: var(--senam-green);
+            margin: 0 0 7px;
+            font-size: 27px;
+        }
+
+        .welcome-section p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .admin-label {
+            background: #e7f1e9;
+            color: var(--senam-green);
+            padding: 9px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .dashboard-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin: 25px 0;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 21px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #00000008;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--senam-green);
+        }
+
+        .summary-card.pending {
+            border-top-color: #e0a126;
+        }
+
+        .summary-card.approved {
+            border-top-color: #29945a;
+        }
+
+        .summary-card.rejected {
+            border-top-color: #d64a4a;
+        }
+
+        .summary-title {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .summary-card h3 {
+            color: var(--senam-green);
+            font-size: 31px;
+            margin: 10px 0 0;
+        }
+
+        .applications-panel {
+            background: white;
+            padding: 24px;
+            border-radius: 13px;
+            box-shadow: 0 3px 18px #00000008;
+            border: 1px solid var(--border);
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .panel-heading h2 {
+            color: var(--senam-green);
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .panel-heading span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: 1fr 220px;
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .filter-row input,
+        .filter-row select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8e0da;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .filter-row input:focus,
+        .filter-row select:focus {
+            border-color: var(--senam-green);
+            box-shadow: 0 0 0 3px #174d3212;
+        }
+
+        .status-message {
+            margin: 14px 0;
+            padding: 11px 13px;
+            border-radius: 7px;
+            background: #f1f6f2;
+            color: var(--senam-green);
+            font-size: 13px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #edf0ed;
+            text-align: left;
+            vertical-align: top;
+            font-size: 13px;
+        }
+
+        th {
+            background: #edf4ee;
+            color: var(--senam-green);
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background: #fafcf9;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .application-details {
+            line-height: 1.9;
+            min-width: 190px;
+        }
+
+        .child-name {
+            color: var(--senam-green);
+            font-size: 14px;
+        }
+
+        td select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #d5ded7;
+            background: white;
+            margin-bottom: 7px;
+        }
+
+        .action-button {
+            background: var(--senam-green);
+            color: white;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .action-button:hover {
+            background: var(--senam-dark);
+        }
+
+        .action-button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .report-button {
+            background: #d5a52b;
+            color: #17251a;
+        }
+
+        .report-button:hover {
+            background: #bd8e17;
+        }
+
+        .status-label {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .status-pending {
+            background: #fff3d6;
+            color: #916300;
+        }
+
+        .status-approved {
+            background: #dff3e5;
+            color: #176b38;
+        }
+
+        .status-rejected {
+            background: #fbe3e3;
+            color: #a52b2b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px !important;
+            color: var(--muted);
+        }
+
+        .admin-footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 25px 15px;
+            font-size: 12px;
+        }
+
+        @media(max-width: 850px) {
+            .dashboard-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .admin-header .container {
+                align-items: center;
+            }
+
+            .school-brand img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .school-brand h2 {
+                font-size: 15px;
+            }
+
+            .school-brand p {
+                font-size: 11px;
+            }
+
+            .logout-button {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+
+            .dashboard {
+                margin: 22px auto;
+                padding: 0 12px;
+            }
+
+            .welcome-section h1 {
+                font-size: 22px;
+            }
+
+            .dashboard-summary {
+                gap: 10px;
+            }
+
+            .summary-card {
+                padding: 15px;
+            }
+
+            .summary-card h3 {
+                font-size: 25px;
+            }
+
+            .applications-panel {
+                padding: 15px;
+            }
+
+            .filter-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="admin-header">
+    <div class="container">
+
+        <div class="school-brand">
+            <img src="images/senambadge.png"
+                 alt="Senam Junior School Badge">
+
+            <div>
+                <h2>SENAM JUNIOR SCHOOL</h2>
+                <p>Promoting a Culture of Excellence</p>
+            </div>
+        </div>
+
+        <button class="logout-button" id="logoutButton">
+            Sign Out
+        </button>
+
+    </div>
+</header>
+
+<main class="dashboard">
+
+    <section class="welcome-section">
+        <div>
+            <h1>Admission Dashboard</h1>
+            <p>Manage and monitor school admission applications.</p>
+        </div>
+
+        <span class="admin-label">
+            Administrator Portal
+        </span>
+    </section>
+
+    <section class="dashboard-summary">
+
+        <div class="summary-card">
+            <div class="summary-title">TOTAL APPLICATIONS</div>
+            <h3 id="totalCount">0</h3>
+        </div>
+
+        <div class="summary-card pending">
+            <div class="summary-title">PENDING APPLICATIONS</div>
+            <h3 id="pendingCount">0</h3>
+        </div>
+
+        <div class="summary-card approved">
+            <div class="summary-title">APPROVED APPLICATIONS</div>
+            <h3 id="approvedCount">0</h3>
+        </div>
+
+        <div class="summary-card rejected">
+            <div class="summary-title">REJECTED APPLICATIONS</div>
+            <h3 id="rejectedCount">0</h3>
+        </div>
+
+    </section>
+
+    <section class="applications-panel">
+
+        <div class="panel-heading">
+            <h2>Submitted Applications</h2>
+            <span id="resultsCount">0 applications</span>
+        </div>
+
+        <div class="filter-row">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search child's name, parent, phone or class..."
+                aria-label="Search applications"
+            >
+
+            <select id="filterStatus" aria-label="Filter by status">
+                <option value="All">All Applications</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+
+        </div>
+
+        <p id="statusMessage" class="status-message">
+            Checking administrator access...
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Child Details</th>
+                        <th>Parent Details</th>
+                        <th>Study Arrangement</th>
+                        <th>Previous Report</th>
+                        <th>Application Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="applicationsTable">
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            Loading applications...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="admin-footer">
+    SENAM JUNIOR SCHOOL · Nyenga Trading Centre, Buikwe District
+    <br>
+    Promoting a Culture of Excellence
+</footer>
+
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+import {
+    collection,
+    onSnapshot,
+    doc,
+    updateDoc
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+// Administrator details
+const ADMIN_UID = "QhcGdqAE7SbAEZv6YwfoD7tYHI33";
+const ADMIN_EMAIL = "senamcosch@gmail.com";
+
+// Supabase details
+const SUPABASE_URL =
+    "https://cfrdwdykezvpnrwzgrmu.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_rKsmS6QaV0VUVLH_0UYevw_60XShcpx";
+
+const VIEW_REPORT_URL =
+    SUPABASE_URL + "/functions/v1/view-report";
+
+const table = document.getElementById("applicationsTable");
+const message = document.getElementById("statusMessage");
+const searchInput = document.getElementById("searchInput");
+const filterStatus = document.getElementById("filterStatus");
+
+let applications = [];
+let currentAdmin = null;
+let stopListening = null;
+
+// Safely display database text
+function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+// Update dashboard summary
+function updateSummary() {
+
+    document.getElementById("totalCount").textContent =
+        applications.length;
+
+    document.getElementById("pendingCount").textContent =
+        applications.filter(item =>
+            (item.status || "Pending") === "Pending"
+        ).length;
+
+    document.getElementById("approvedCount").textContent =
+        applications.filter(item =>
+            item.status === "Approved"
+        ).length;
+
+    document.getElementById("rejectedCount").textContent =
+        applications.filter(item =>
+            item.status === "Rejected"
+        ).length;
+}
+
+// Check administrator login
+onAuthStateChanged(auth, async user => {
+
+    if (
+        !user ||
+        user.uid !== ADMIN_UID ||
+        user.email?.toLowerCase() !== ADMIN_EMAIL
+    ) {
+        if (stopListening) stopListening();
+
+        if (user) await signOut(auth);
+
+        window.location.href = "login.html";
+        return;
+    }
+
+    currentAdmin = user;
+
+    message.textContent = "Loading applications...";
+
+    if (stopListening) stopListening();
+
+    stopListening = onSnapshot(
+        collection(db, "applications"),
+
+        snapshot => {
+
+            applications = snapshot.docs.map(item => ({
+                id: item.id,
+                ...item.data()
+            }));
+
+            updateSummary();
+
+            message.textContent = applications.length
+                ? "Applications loaded successfully."
+                : "No applications have been submitted yet.";
+
+            displayApplications();
+        },
+
+        error => {
+            console.error(error);
+
+            message.textContent =
+                "Could not load applications. Check administrator permissions.";
+        }
+    );
+});
+
+// Display applications
+function displayApplications() {
+
+    const search = searchInput.value.trim().toLowerCase();
+    const selectedStatus = filterStatus.value;
+
+    const filtered = applications.filter(item => {
+
+        const searchableText = [
+            item.childName,
+            item.classApplying,
+            item.motherName,
+            item.fatherName,
+            item.guardianPhone
+        ].map(value => String(value || "").toLowerCase()).join(" ");
+
+        const matchesSearch = searchableText.includes(search);
+
+        const status = item.status || "Pending";
+
+        const matchesStatus =
+            selectedStatus === "All" ||
+            status === selectedStatus;
+
+        return matchesSearch && matchesStatus;
+    });
+
+    document.getElementById("resultsCount").textContent =
+        filtered.length + (filtered.length === 1
+            ? " application"
+            : " applications");
+
+    if (!filtered.length) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty-state">
+                    No matching applications found.
+                </td>
+            </tr>`;
+        return;
+    }
+
+    table.innerHTML = filtered.map(item => {
+
+        const status = item.status || "Pending";
+
+        const statusClass = {
+            Pending: "status-pending",
+            Approved: "status-approved",
+            Rejected: "status-rejected"
+        }[status] || "status-pending";
+
+        const report = item.reportPhotoPath
+            ? `
+                <button
+                    type="button"
+                    class="action-button report-button"
+                    data-report-path="${safe(item.reportPhotoPath)}">
+                    View Report
+                </button>
+              `
+            : "No report uploaded";
+
+        return `
+            <tr>
+
+                <td class="application-details">
+                    <strong class="child-name">
+                        ${safe(item.childName)}
+                    </strong><br>
+                    Class: ${safe(item.classApplying)}<br>
+                    DOB: ${safe(item.dateOfBirth)}<br>
+                    Gender: ${safe(item.gender)}
+                </td>
+
+                <td class="application-details">
+                    Mother: ${safe(item.motherName)}<br>
+                    Mother's NIN: ${safe(item.motherNIN)}<br>
+                    Father: ${safe(item.fatherName)}<br>
+                    Father's NIN: ${safe(item.fatherNIN)}<br>
+                    Phone: ${safe(item.guardianPhone)}
+                </td>
+
+                <td>
+                    ${safe(item.studyArrangement)}
+                </td>
+
+                <td>
+                    ${report}
+                </td>
+
+                <td>
+                    <span class="status-label ${statusClass}">
+                        ${safe(status)}
+                    </span>
+
+                    <select data-status-id="${safe(item.id)}"
+                            aria-label="Change application status">
+
+                        <option value="Pending"
+                            ${status === "Pending" ? "selected" : ""}>
+                            Pending
+                        </option>
+
+                        <option value="Approved"
+                            ${status === "Approved" ? "selected" : ""}>
+                            Approved
+                        </option>
+
+                        <option value="Rejected"
+                            ${status === "Rejected" ? "selected" : ""}>
+                            Rejected
+                        </option>
+
+                    </select>
+
+                    <button
+                        class="action-button"
+                        data-save-id="${safe(item.id)}">
+                        Save Status
+                    </button>
+                </td>
+
+            </tr>
+        `;
+    }).join("");
+}
+
+searchInput.addEventListener("input", displayApplications);
+filterStatus.addEventListener("change", displayApplications);
+
+// Handle report photo requests and status updates
+table.addEventListener("click", async event => {
+
+    const reportButton = event.target.closest("[data-report-path]");
+
+    if (reportButton) {
+
+        const path = reportButton.dataset.reportPath;
+
+        // Open a blank tab immediately to avoid popup blocking.
+        const photoWindow = window.open("about:blank", "_blank");
+
+        if (!photoWindow) {
+            message.textContent =
+                "Please allow pop-ups to view report photos.";
+            return;
+        }
+
+        photoWindow.opener = null;
+
+        try {
+            reportButton.disabled = true;
+            message.textContent = "Securing report photo...";
+
+            const idToken = await currentAdmin.getIdToken();
+
+            const response = await fetch(VIEW_REPORT_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": "Bearer " + idToken
+                },
+                body: JSON.stringify({ path })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success || !result.signedUrl) {
+                throw new Error(
+                    (result.error || "Could not retrieve report photo.") +
+                    (result.diagnostic ? " Details: " + result.diagnostic : "")
+                );
+            }
+
+            const photoURL = new URL(result.signedUrl);
+
+            if (
+                photoURL.origin !== SUPABASE_URL ||
+                !photoURL.pathname.startsWith(
+                    "/storage/v1/object/sign/pupil-reports/"
+                )
+            ) {
+                throw new Error("Invalid photo address.");
+            }
+
+            photoWindow.location.replace(photoURL.href);
+
+            message.textContent =
+                "Report photo opened. The temporary link expires after 60 seconds.";
+
+        } catch (error) {
+
+            console.error("View Report Error:", error);
+
+            message.textContent =
+                error.message || "Unable to open report photo.";
+
+            if (photoWindow && !photoWindow.closed) {
+
+                photoWindow.document.title = "Report Photo Error";
+                photoWindow.document.body.replaceChildren();
+
+                const heading = photoWindow.document.createElement("h3");
+                heading.textContent = "Unable to open report photo";
+
+                const details = photoWindow.document.createElement("p");
+                details.textContent =
+                    error.message || "An unknown error occurred.";
+
+                photoWindow.document.body.append(heading, details);
+            }
+
+        } finally {
+            reportButton.disabled = false;
+        }
+
+        return;
+    }
+
+    const button = event.target.closest("[data-save-id]");
+
+    if (!button) return;
+
+    const id = button.dataset.saveId;
+
+    const select = table.querySelector(
+        `[data-status-id="${CSS.escape(id)}"]`
+    );
+
+    if (!select) return;
+
+    try {
+
+        button.disabled = true;
+
+        await updateDoc(doc(db, "applications", id), {
+            status: select.value
+        });
+
+        message.textContent = "Application status updated.";
+
+    } catch (error) {
+
+        console.error(error);
+
+        message.textContent =
+            "Could not update status. Check Firestore permissions.";
+
+    } finally {
+        button.disabled = false;
+    }
+});
+
+// Sign out
+document.getElementById("logoutButton")
+.addEventListener("click", async () => {
+
+    if (stopListening) stopListening();
+
+    await signOut(auth);
+
+    window.location.href = "login.html";
+});
+
+</script>
+
+</body>
+</html>

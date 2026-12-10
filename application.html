@@ -1,0 +1,813 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Online Application | SENAM JUNIOR SCHOOL</title>
+
+    <meta name="description" content="Apply online for admission at SENAM JUNIOR SCHOOL, Nyenga, Buikwe District.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+    <style>
+        :root {
+            --senam-green: #174d32;
+            --senam-dark: #103522;
+            --senam-gold: #d6a638;
+            --senam-light: #f4f8f4;
+            --senam-text: #444;
+        }
+
+        body {
+            background: #f5f7f5;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .application-topbar {
+            background: var(--senam-dark);
+            color: white;
+            padding: 10px 0;
+            font-size: 13px;
+        }
+
+        .application-topbar-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .application-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--senam-green);
+        }
+
+        .application-brand img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .application-brand h2 {
+            margin: 0;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .application-brand small {
+            display: block;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .application-hero {
+            background:
+                linear-gradient(rgba(16,53,34,.88), rgba(16,53,34,.88)),
+                url("images/senam-pupils-2.jpg") center/cover;
+            color: white;
+            padding: 75px 0;
+            text-align: center;
+        }
+
+        .application-hero .eyebrow {
+            color: var(--senam-gold);
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .application-hero h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin: 12px 0;
+        }
+
+        .application-hero p {
+            line-height: 1.7;
+        }
+
+        .application-section {
+            padding: 55px 0 75px;
+        }
+
+        .application-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .application-intro {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .application-intro h2 {
+            color: var(--senam-green);
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .application-intro p {
+            color: #666;
+        }
+
+        .fee-information {
+            background: white;
+            border-left: 5px solid var(--senam-gold);
+            padding: 23px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 16px rgba(0,0,0,.05);
+        }
+
+        .fee-information h3 {
+            color: var(--senam-green);
+            margin-top: 0;
+        }
+
+        .fee-amount {
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--senam-green);
+            margin: 12px 0;
+        }
+
+        .payment-warning {
+            background: #fff5e5;
+            border: 1px solid #e8c477;
+            color: #694b13;
+            padding: 14px;
+            border-radius: 8px;
+            line-height: 1.7;
+            margin-top: 15px;
+        }
+
+        #applicationForm {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 7px 28px rgba(0,0,0,.07);
+        }
+
+        .form-section-title {
+            color: var(--senam-green);
+            font-size: 19px;
+            margin: 30px 0 20px;
+            padding-bottom: 11px;
+            border-bottom: 2px solid #e7eee8;
+        }
+
+        .form-section-title:first-child {
+            margin-top: 0;
+        }
+
+        #applicationForm label {
+            display: block;
+            color: #333;
+            font-weight: 650;
+            margin: 15px 0 7px;
+        }
+
+        #applicationForm input:not([type="radio"]),
+        #applicationForm select,
+        #applicationForm textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5ddd6;
+            border-radius: 7px;
+            background: #fff;
+            color: #333;
+            font: inherit;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        #applicationForm input:focus,
+        #applicationForm select:focus,
+        #applicationForm textarea:focus {
+            border-color: var(--senam-green);
+            box-shadow: 0 0 0 3px rgba(23,77,50,.10);
+        }
+
+        #applicationForm input[type="file"] {
+            background: var(--senam-light);
+        }
+
+        #applicationForm input[type="radio"] {
+            accent-color: var(--senam-green);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-row > div {
+            min-width: 0;
+        }
+
+        .choice-group {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            background: var(--senam-light);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .choice-group label {
+            display: flex !important;
+            align-items: center;
+            gap: 8px;
+            margin: 0 !important;
+            cursor: pointer;
+        }
+
+        .report-information {
+            background: #f1f7f2;
+            padding: 18px;
+            border-radius: 9px;
+            margin-top: 15px;
+            border: 1px solid #dce9dd;
+        }
+
+        .report-information p,
+        .report-information small {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .payment-reminder {
+            background: var(--senam-light);
+            border: 1px solid #dce9dd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .payment-reminder h3 {
+            color: var(--senam-green);
+            margin-top: 0;
+        }
+
+        .turnstile-container {
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .submit-application {
+            width: 100%;
+            background: var(--senam-green);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 750;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .submit-application:hover {
+            background: var(--senam-dark);
+        }
+
+        .submit-application:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            text-align: center;
+            line-height: 1.6;
+            margin-top: 18px;
+        }
+
+        .application-footer {
+            background: var(--senam-dark);
+            color: white;
+            padding: 45px 0 15px;
+        }
+
+        .application-footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .application-footer h3 {
+            color: var(--senam-gold);
+        }
+
+        .application-footer a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin: 10px 0;
+        }
+
+        .application-footer a:hover {
+            color: var(--senam-gold);
+        }
+
+        .footer-motto {
+            color: var(--senam-gold);
+            font-weight: 700;
+        }
+
+        .application-copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,.15);
+            margin-top: 30px;
+            padding-top: 18px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .application-topbar-content {
+                justify-content: center;
+                text-align: center;
+            }
+
+            #applicationForm {
+                padding: 20px 16px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .application-hero {
+                padding: 55px 0;
+            }
+
+            .application-brand img {
+                width: 48px;
+                height: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="application-topbar">
+    <div class="container application-topbar-content">
+        <span>📍 Nyenga Trading Centre, Buikwe District</span>
+        <span>Promoting a Culture of Excellence</span>
+    </div>
+</div>
+
+<header class="site-header">
+    <div class="container header-content">
+
+        <a href="index.html" class="application-brand">
+            <img src="images/senambadge.png" alt="Senam Junior School badge">
+            <div>
+                <h2>SENAM</h2>
+                <small>JUNIOR SCHOOL</small>
+            </div>
+        </a>
+
+        <button id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+
+        <nav id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="academics.html">Academics</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+<section class="application-hero">
+    <div class="container">
+        <p class="eyebrow">ADMISSIONS</p>
+        <h1>Online Application</h1>
+        <p>Take the first step towards your child's bright future at SENAM JUNIOR SCHOOL.</p>
+    </div>
+</section>
+
+<section class="application-section">
+<div class="container application-container">
+
+    <div class="application-intro">
+        <h2>Child Admission Form</h2>
+        <p>Please complete all required fields correctly.</p>
+    </div>
+
+    <div class="fee-information">
+        <h3>School Admission Fee</h3>
+
+        <div class="fee-amount">UGX 10,000</div>
+
+        <p>Mobile Money Number: <strong>0772695617</strong></p>
+        <p>Registered Name: <strong>Ssemuyagga Richard</strong></p>
+
+        <div class="payment-warning">
+            <strong>IMPORTANT PAYMENT WARNING</strong>
+            <p>
+                Before sending the UGX 10,000 admission fee, confirm that
+                the Mobile Money number is <strong>0772695617</strong>
+                and the registered name is
+                <strong>Ssemuyagga Richard</strong>.
+            </p>
+            <p>
+                If the registered name does not match, DO NOT proceed
+                with the payment. Contact school administration first.
+            </p>
+        </div>
+    </div>
+
+    <form id="applicationForm">
+
+        <h3 class="form-section-title">1. Child's Information</h3>
+
+        <label>Child's Full Name *</label>
+        <input type="text" name="childName" required>
+
+        <div class="form-row">
+            <div>
+                <label>Date of Birth *</label>
+                <input type="date" name="dateOfBirth" required>
+            </div>
+
+            <div>
+                <label>Gender *</label>
+                <select name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+        </div>
+
+        <label>Class Applying For *</label>
+        <select name="classApplying" id="classApplying" required>
+            <option value="">Select Class</option>
+            <option value="daycare">Day Care</option>
+            <option value="baby">Baby Class</option>
+            <option value="middle">Middle Class</option>
+            <option value="top">Top Class</option>
+            <option value="p1">Primary One</option>
+            <option value="p2">Primary Two</option>
+            <option value="p3">Primary Three</option>
+            <option value="p4">Primary Four</option>
+            <option value="p5">Primary Five</option>
+            <option value="p6">Primary Six</option>
+            <option value="p7">Primary Seven</option>
+        </select>
+
+        <div id="reportField" class="report-information" hidden>
+
+            <label for="reportPhoto">Previous School Report Photo *</label>
+
+            <input
+                type="file"
+                id="reportPhoto"
+                name="file"
+                accept="image/jpeg,image/png,image/webp"
+            >
+
+            <p>Select a report-card photo from your gallery or take a new photo.</p>
+
+            <small>
+                Upload a clear photo of the child's most recent report.
+                Maximum size: 5 MB. Accepted formats: JPEG, PNG and WebP.
+            </small>
+
+        </div>
+
+        <h3 class="form-section-title">2. Study Arrangement</h3>
+
+        <label>Choose Study Arrangement *</label>
+
+        <div class="choice-group">
+            <label>
+                <input type="radio" name="studyArrangement" value="Boarding" required>
+                Boarding
+            </label>
+
+            <label>
+                <input type="radio" name="studyArrangement" value="Day Scholar" required>
+                Day Scholar
+            </label>
+        </div>
+
+        <h3 class="form-section-title">3. Parent / Guardian Information</h3>
+
+        <label>Mother's Full Name *</label>
+        <input type="text" name="motherName" required>
+
+        <label>Mother's NIN *</label>
+        <input type="text" name="motherNIN"
+        placeholder="Enter Mother's NIN" required>
+
+        <label>Father's Full Name *</label>
+        <input type="text" name="fatherName" required>
+
+        <label>Father's NIN *</label>
+        <input type="text" name="fatherNIN"
+        placeholder="Enter Father's NIN" required>
+
+        <label>Parent / Guardian Phone Number *</label>
+        <input type="tel" name="guardianPhone"
+        placeholder="e.g. 07XXXXXXXX" required>
+
+        <label>Alternative Phone Number</label>
+        <input type="tel" name="alternativePhone">
+
+        <label>Email Address (Optional)</label>
+        <input type="email" name="email">
+
+        <h3 class="form-section-title">4. Previous School</h3>
+
+        <label>Name of Previous School</label>
+        <input type="text" name="previousSchool">
+
+        <label>Reason for Leaving Previous School</label>
+        <textarea name="reasonForLeaving" rows="3"></textarea>
+
+        <div class="payment-reminder">
+            <h3>Admission Payment Reminder</h3>
+            <p>Admission Fee: <strong>UGX 10,000</strong></p>
+            <p>Mobile Money: <strong>0772695617</strong></p>
+            <p>Registered Name: <strong>Ssemuyagga Richard</strong></p>
+            <p>Please verify the recipient's name before sending payment.</p>
+        </div>
+
+        <h3 class="form-section-title">5. Security Verification</h3>
+
+        <p>Please complete the security check below before submitting.</p>
+
+        <div class="turnstile-container">
+            <div class="cf-turnstile"
+                 data-sitekey="0x4AAAAAAF3Wwl4FRNgDOsaw"
+                 data-mode="managed">
+            </div>
+        </div>
+
+        <button type="submit" id="submitButton"
+                class="btn btn-primary submit-application">
+            Submit Application
+        </button>
+
+        <p id="formMessage" class="form-message" role="status" aria-live="polite">
+            Complete the form and security verification before submitting.
+        </p>
+
+    </form>
+
+</div>
+</section>
+
+<footer class="application-footer">
+    <div class="container">
+
+        <div class="application-footer-grid">
+
+            <div>
+                <h3>SENAM JUNIOR SCHOOL</h3>
+                <p>Inspiring young minds and building bright futures.</p>
+                <p class="footer-motto">Promoting a Culture of Excellence</p>
+            </div>
+
+            <div>
+                <h3>Contact Us</h3>
+                <a href="tel:0772695617">☎ 0772695617</a>
+                <a href="mailto:senamcosch@gmail.com">✉ senamcosch@gmail.com</a>
+                <p>Nyenga Trading Centre, Buikwe District, Uganda</p>
+            </div>
+
+            <div>
+                <h3>Follow Senam</h3>
+                <a href="https://www.tiktok.com/@senam.junior.scho"
+                   target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+
+                <a href="https://www.youtube.com/@SENAMJUNIORSCHOOL"
+                   target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="academics.html">Academics</a>
+                <a href="admissions.html">Admissions</a>
+            </div>
+
+        </div>
+
+        <div class="application-copyright">
+            © <span id="year"></span> SENAM JUNIOR SCHOOL. All rights reserved.
+        </div>
+
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+const SUPABASE_URL = "https://cfrdwdykezvpnrwzgrmu.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_rKsmS6QaV0VUVLH_0UYevw_60XShcpx";
+
+const form = document.getElementById("applicationForm");
+const classSelect = document.getElementById("classApplying");
+const reportField = document.getElementById("reportField");
+const reportPhoto = document.getElementById("reportPhoto");
+const message = document.getElementById("formMessage");
+const submitButton = document.getElementById("submitButton");
+
+function requiresReport(className) {
+    return className === "middle" ||
+           className === "top" ||
+           /^p[2-7]$/.test(className);
+}
+
+function updateReportRequirement() {
+    const required = requiresReport(classSelect.value);
+
+    reportField.hidden = !required;
+    reportPhoto.required = required;
+
+    if (!required) {
+        reportPhoto.value = "";
+    }
+}
+
+classSelect.addEventListener("change", updateReportRequirement);
+
+function showMessage(text, success = false) {
+    message.textContent = text;
+    message.style.color = success ? "green" : "red";
+}
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    console.log("SUBMIT BUTTON CLICKED");
+
+    if (!form.reportValidity()) return;
+
+    const tokenField = document.querySelector(
+        '[name="cf-turnstile-response"]'
+    );
+
+    const turnstileToken = tokenField?.value;
+    const file = reportPhoto.files[0];
+
+    if (!turnstileToken) {
+        showMessage("Please complete the security verification.");
+        return;
+    }
+
+    if (requiresReport(classSelect.value) && !file) {
+        showMessage("Please upload the previous school report photo.");
+        return;
+    }
+
+    if (file) {
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+            showMessage("Only JPEG, PNG and WebP photos are allowed.");
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            showMessage("Your report photo must not exceed 5 MB.");
+            return;
+        }
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    showMessage("Please wait while your application is submitted.");
+
+    try {
+
+        const submission = new FormData();
+
+        const fields = [
+            "childName",
+            "dateOfBirth",
+            "gender",
+            "classApplying",
+            "studyArrangement",
+            "motherName",
+            "motherNIN",
+            "fatherName",
+            "fatherNIN",
+            "guardianPhone",
+            "alternativePhone",
+            "email",
+            "previousSchool",
+            "reasonForLeaving"
+        ];
+
+        fields.forEach(field => {
+            const element = form.elements.namedItem(field);
+            submission.append(field, element.value.trim());
+        });
+
+        submission.append("turnstileToken", turnstileToken);
+
+        if (file) {
+            submission.append("file", file);
+        }
+
+        const response = await fetch(
+            `${SUPABASE_URL}/functions/v1/upload-report`,
+            {
+                method: "POST",
+                headers: {
+                    "apikey": SUPABASE_PUBLISHABLE_KEY,
+                    "Accept": "application/json"
+                },
+                body: submission
+            }
+        );
+
+        const responseText = await response.text();
+
+        let result;
+
+        try {
+            result = JSON.parse(responseText);
+        } catch {
+            throw new Error(
+                "The server returned an invalid response. HTTP status: " +
+                response.status
+            );
+        }
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.error || "Application submission failed. HTTP status: " +
+                response.status
+            );
+        }
+
+        showMessage(
+            "Your application has been submitted successfully. Thank you for choosing SENAM JUNIOR SCHOOL!",
+            true
+        );
+
+        form.reset();
+        updateReportRequirement();
+
+        if (window.turnstile) {
+            window.turnstile.reset();
+        }
+
+    } catch (error) {
+
+        console.error("Application submission error:", error);
+
+        showMessage(
+            error.message || "We could not submit your application. Please try again."
+        );
+
+        if (window.turnstile) {
+            window.turnstile.reset();
+        }
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Application";
+
+    }
+
+});
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+updateReportRequirement();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1047 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SENAM JUNIOR SCHOOL | Best in Buikwe</title>
+
+    <meta name="description" content="Welcome to SENAM JUNIOR SCHOOL, Nyenga, Buikwe District. Discover our academic programmes, school activities and online admissions.">
+
+    <meta name="theme-color" content="#174d35">
+  <link rel="manifest" href="/manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --senam-green: #174d35;
+            --senam-dark: #103824;
+            --senam-gold: #d9a72e;
+            --senam-light: #f5f8f4;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .topbar {
+            background: var(--senam-dark);
+        }
+
+        .school-motto {
+            color: var(--senam-gold);
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .brand-logo {
+            background: transparent !important;
+            width: 58px;
+            height: 58px;
+            padding: 0;
+            object-fit: contain;
+        }
+
+        .brand {
+            align-items: center;
+        }
+
+        .brand h2 {
+            color: var(--senam-green);
+            margin-bottom: 0;
+        }
+
+        .hero {
+            background:
+                linear-gradient(90deg, rgba(10, 48, 31, .88), rgba(10, 48, 31, .48)),
+                url("images/senam-pupils-2.jpg") center/cover no-repeat;
+            position: relative;
+        }
+
+        .hero-overlay {
+            background: transparent;
+        }
+
+        .hero h1,
+        .hero p,
+        .hero-tag,
+        .hero-location {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            color: white;
+        }
+
+        .hero h1 span {
+            color: var(--senam-gold);
+        }
+
+        .hero-tag {
+            color: var(--senam-gold);
+        }
+
+        .btn-gold {
+            background: var(--senam-gold);
+            color: #172b20;
+            font-weight: 700;
+        }
+
+        .welcome-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+        }
+
+        .welcome-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0,0,0,.15);
+            transition: transform .4s ease;
+        }
+
+        .welcome-image:hover img {
+            transform: scale(1.035);
+        }
+
+        .image-label {
+            background: var(--senam-green);
+            color: white;
+            border-left: 4px solid var(--senam-gold);
+        }
+
+        .welcome-text h2 span {
+            color: var(--senam-green);
+        }
+
+        .welcome-text p,
+        .why-grid p {
+            line-height: 1.8;
+        }
+
+        .academics {
+            background: var(--senam-light);
+        }
+
+        .academic-card {
+            background: white;
+            border-radius: 16px;
+            border-bottom: 4px solid var(--senam-gold);
+            box-shadow: 0 8px 25px rgba(0,0,0,.07);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .academic-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(0,0,0,.12);
+        }
+
+        .academic-card h3 {
+            color: var(--senam-green);
+        }
+
+        .academic-card a,
+        .text-link {
+            color: var(--senam-green);
+            font-weight: 700;
+        }
+
+        .feature > span {
+            background: var(--senam-green);
+            color: white;
+        }
+
+        .admission-banner {
+            background: var(--senam-dark);
+            color: white;
+        }
+
+        .admission-banner h2 {
+            color: white;
+        }
+
+        .admission-banner p {
+            color: #eeeeee;
+        }
+
+        .contact {
+            background: var(--senam-light);
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.06);
+            transition: transform .3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-card h3 {
+            color: var(--senam-green);
+        }
+
+        .contact-card > span {
+            font-size: 28px;
+        }
+
+        .contact-card p {
+            line-height: 1.8;
+        }
+
+        .contact-card a {
+            color: var(--senam-green);
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .contact-card a:hover {
+            color: #b88716;
+            text-decoration: underline;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            padding: 9px 13px;
+            background: #ffffff;
+            color: var(--senam-green);
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 1px solid #e3eae4;
+        }
+
+        .social-links a:hover {
+            background: var(--senam-gold);
+            color: var(--senam-dark);
+        }
+
+        .footer {
+            background: #102d20;
+            color: #eeeeee;
+        }
+
+        .footer-brand h2,
+        .footer-brand small {
+            color: white;
+        }
+
+        .footer-brand img {
+            background: white !important;
+            border-radius: 10px;
+            padding: 3px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1.3fr;
+            gap: 35px;
+        }
+
+        .footer-grid h3 {
+            color: var(--senam-gold);
+            margin-bottom: 15px;
+        }
+
+        .footer-grid p {
+            line-height: 1.8;
+        }
+
+        .footer-grid a {
+            color: #eeeeee;
+            display: block;
+            margin: 10px 0;
+            text-decoration: none;
+        }
+
+        .footer-grid a:hover {
+            color: var(--senam-gold);
+        }
+
+        .footer-contact a {
+            overflow-wrap: anywhere;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .footer-social a {
+            color: var(--senam-gold);
+            font-weight: bold;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,.15);
+            padding: 20px 15px;
+            color: #dddddd;
+            font-size: 13px;
+        }
+
+        .developer-credit {
+            background: #0a2116;
+            color: #dce5de;
+            text-align: center;
+            padding: 18px 12px;
+            font-size: 13px;
+            border-top: 1px solid rgba(255,255,255,.12);
+        }
+
+        .developer-credit strong {
+            color: var(--senam-gold);
+        }
+
+        .developer-credit a {
+            color: white;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .developer-credit a:hover {
+            color: var(--senam-gold);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .welcome-image img {
+                height: 300px;
+            }
+
+            .school-motto {
+                display: block;
+                font-size: 12px;
+                margin-top: 5px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+    </style><meta name="google-site-verification" content="mo02Ph7H7Q7qHvt8Be9s5U5884QMQy-NSIOLh8KtPjI" />
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div class="container topbar-content">
+        <span>📍 Nyenga Trading Centre, Buikwe District</span>
+        <span class="school-motto">Promoting a Culture of Excellence</span>
+    </div>
+</div>
+
+<!-- NAVIGATION -->
+<header class="header">
+    <div class="container nav">
+
+        <a href="index.html" class="brand">
+            <img
+                src="images/senambadge.png"
+                alt="Senam Junior School Badge"
+                class="brand-logo"
+            >
+            <div>
+                <h2>SENAM</h2>
+                <small>JUNIOR SCHOOL</small>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="navMenu">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="academics.html">Academics</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="#contact">Contact</a>
+            <a href="application.html" class="nav-apply">Apply Now ↗</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+
+        <span class="hero-tag">WELCOME TO SENAM JUNIOR SCHOOL</span>
+
+        <h1>
+            Inspiring Young Minds.<br>
+            <span>Building Bright Futures.</span>
+        </h1>
+
+        <p>
+            A place where young learners discover their potential,
+            develop confidence and build a strong foundation
+            for lifelong success.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="application.html" class="btn btn-gold">
+                Apply for Admission →
+            </a>
+
+            <a href="about.html" class="btn btn-outline">
+                Discover Our School
+            </a>
+        </div>
+
+        <div class="hero-location">
+            <span>●</span> Nyenga, Buikwe District, Uganda
+        </div>
+
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="welcome section-padding">
+
+    <div class="container welcome-grid">
+
+        <div class="welcome-image">
+            <img
+                src="images/senam-pupils-1.jpg"
+                alt="Pupils of SENAM JUNIOR SCHOOL learning"
+            >
+            <div class="image-label">
+                <strong>Learning Today</strong>
+                <span>Leading Tomorrow</span>
+            </div>
+        </div>
+
+        <div class="welcome-text">
+            <span class="section-tag">ABOUT OUR SCHOOL</span>
+
+            <h2>Welcome to <span>SENAM JUNIOR SCHOOL</span></h2>
+
+            <p>
+                At SENAM JUNIOR SCHOOL, we believe that every child
+                deserves an opportunity to learn, grow and succeed.
+            </p>
+
+            <p>
+                We are committed to providing a supportive learning
+                environment that promotes academic excellence,
+                discipline, creativity and responsible citizenship.
+            </p>
+
+            <p class="school-motto">
+                Promoting a Culture of Excellence.
+            </p>
+
+            <a href="about.html" class="text-link">
+                Learn More About Us →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ACADEMICS -->
+<section class="academics section-padding">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">OUR ACADEMIC PROGRAMMES</span>
+            <h2>Education for Every Stage</h2>
+            <p>Building strong foundations for lifelong learning.</p>
+        </div>
+
+        <div class="academic-grid">
+
+            <div class="academic-card">
+                <div class="academic-icon">🌱</div>
+                <h3>Day Care</h3>
+                <p>A caring and stimulating environment for our youngest learners.</p>
+                <a href="academics.html">Explore Programme →</a>
+            </div>
+
+            <div class="academic-card">
+                <div class="academic-icon">🎨</div>
+                <h3>Nursery Section</h3>
+                <p>Developing early literacy, numeracy, creativity and social skills.</p>
+                <a href="academics.html">Explore Programme →</a>
+            </div>
+
+            <div class="academic-card">
+                <div class="academic-icon">📚</div>
+                <h3>Primary Section</h3>
+                <p>Quality primary education from Primary One to Primary Seven.</p>
+                <a href="academics.html">Explore Programme →</a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-us section-padding">
+
+    <div class="container why-grid">
+
+        <div>
+            <span class="section-tag">WHY SENAM?</span>
+            <h2>Growing Through Quality Education</h2>
+            <p>
+                We aim to nurture well-rounded learners through
+                education, character development and practical skills.
+            </p>
+        </div>
+
+        <div class="features">
+
+            <div class="feature">
+                <span>✓</span>
+                <div>
+                    <h3>Academic Excellence</h3>
+                    <p>Encouraging learners to achieve their full potential.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <span>✓</span>
+                <div>
+                    <h3>Discipline and Values</h3>
+                    <p>Promoting respect, responsibility and good character.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <span>✓</span>
+                <div>
+                    <h3>Co-curricular Activities</h3>
+                    <p>Supporting sports, creativity and practical learning.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <span>✓</span>
+                <div>
+                    <h3>Supportive Environment</h3>
+                    <p>Encouraging every learner to grow with confidence.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ADMISSIONS CALL TO ACTION -->
+<section class="admission-banner">
+    <div class="container admission-content">
+
+        <div>
+            <span class="section-tag">ADMISSIONS</span>
+            <h2>Give Your Child a Bright Start.</h2>
+            <p>
+                Applications are welcome. Begin your child's
+                admission journey with SENAM JUNIOR SCHOOL.
+            </p>
+        </div>
+
+        <a href="application.html" class="btn btn-gold">
+            Apply Online Now →
+        </a>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact section-padding" id="contact">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">GET IN TOUCH</span>
+            <h2>We Would Love to Hear From You</h2>
+            <p>Contact us for admissions and other school enquiries.</p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+                <span>📍</span>
+                <h3>Our Location</h3>
+                <p>
+                    Nyenga Trading Centre,<br>
+                    Buikwe District, Central Uganda.
+                </p>
+            </div>
+
+            <div class="contact-card">
+                <span>☎</span>
+                <h3>Telephone</h3>
+                <p>
+                    Speak directly with the school administration.
+                </p>
+                <a href="tel:0772695617">0772695617</a>
+            </div>
+
+            <div class="contact-card">
+                <span>✉</span>
+                <h3>Email Address</h3>
+                <p>Send us your school enquiries.</p>
+                <a href="mailto:senamcosch@gmail.com">
+                    senamcosch@gmail.com
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <span>📝</span>
+                <h3>Online Admissions</h3>
+                <p>
+                    Start your child's admission application online.
+                </p>
+                <a href="application.html">Apply Online →</a>
+            </div>
+
+        </div>
+
+        <div class="section-heading" style="margin-top:45px;">
+            <h2>Connect With SENAM Online</h2>
+            <p>Follow our school activities and updates on social media.</p>
+
+            <div class="social-links" style="justify-content:center;">
+                <a href="https://www.tiktok.com/@senam.junior.scho"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    TikTok
+                </a>
+
+                <a href="https://www.youtube.com/@SENAMJUNIORSCHOOL"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    YouTube
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+        <div>
+            <div class="brand footer-brand">
+                <img
+                    src="images/senambadge.png"
+                    alt="Senam Junior School Badge"
+                    class="brand-logo"
+                >
+                <div>
+                    <h2>SENAM</h2>
+                    <small>JUNIOR SCHOOL</small>
+                </div>
+            </div>
+
+            <p>
+                Inspiring young minds and building bright futures
+                through quality education.
+            </p>
+
+            <p class="school-motto">
+                Promoting a Culture of Excellence.
+            </p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="academics.html">Academics</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="application.html">Apply Online</a>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Contact the School</h3>
+
+            <p>📍 Nyenga Trading Centre, Buikwe District, Uganda</p>
+
+            <p>
+                ☎ <a href="tel:0772695617">0772695617</a>
+            </p>
+
+            <p>
+                ✉ <a href="mailto:senamcosch@gmail.com">
+                    senamcosch@gmail.com
+                </a>
+            </p>
+
+            <div class="footer-social">
+                <a href="https://www.tiktok.com/@senam.junior.scho"
+                   target="_blank"
+                   rel="noopener noreferrer">TikTok</a>
+
+                <a href="https://www.youtube.com/@SENAMJUNIORSCHOOL"
+                   target="_blank"
+                   rel="noopener noreferrer">YouTube</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © <span id="year"></span> SENAM JUNIOR SCHOOL.
+        All Rights Reserved.
+    </div>
+
+    <!-- WEBSITE DEVELOPER CREDIT -->
+    <div class="developer-credit">
+        <p>
+            Website developed by <strong>Kabanda Umaru</strong>
+        </p>
+
+        <p>
+            Contact:
+            <a href="tel:0771733608">0771733608</a>
+            |
+            <a href="mailto:Kabandaumaru285@gmail.com">
+                Kabandaumaru285@gmail.com
+            </a>
+        </p>
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js")
+      .catch(error => console.error("Service Worker:", error));
+  });
+}
+</script>
+
+<!-- SENAM SCHOOL INSTALLATION POPUP -->
+<style>
+.senam-install-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 99999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.senam-install-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 360px;
+  border-radius: 20px;
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+  animation: senamPop 0.35s ease;
+}
+
+@keyframes senamPop {
+  from {transform: translateY(25px); opacity: 0;}
+  to {transform: translateY(0); opacity: 1;}
+}
+
+.senam-install-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.senam-install-card h2 {
+  color: #174d35;
+  font-size: 21px;
+  margin: 8px 0;
+}
+
+.senam-install-card p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.senam-install-btn {
+  width: 100%;
+  border: none;
+  background: #174d35;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.senam-later-btn {
+  background: transparent;
+  color: #174d35;
+  border: none;
+  padding: 13px;
+  margin-top: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#senam-install-help {
+  display: none;
+  background: #f2f7f3;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 12px;
+  color: #174d35;
+  font-size: 13px;
+}
+</style>
+
+<div class="senam-install-overlay" id="senamInstallPopup">
+  <div class="senam-install-card">
+
+    <img src="/icon-192.png" alt="SENAM Junior School badge">
+
+    <h2>Install SENAM APP</h2>
+
+    <p>
+      Get quick access to SENAM JUNIOR SCHOOL.
+      Stay connected with school news, admissions,
+      academic information and updates.
+    </p>
+
+    <button class="senam-install-btn"
+      id="senamInstallButton">
+      INSTALL APP
+    </button>
+
+    <div id="senam-install-help">
+      To install manually, open your browser menu
+      (three dots) and select "Install app" or
+      "Add to Home screen".
+    </div>
+
+    <button class="senam-later-btn"
+      id="senamLaterButton">
+      Maybe Later
+    </button>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  const popup = document.getElementById("senamInstallPopup");
+  const installBtn = document.getElementById("senamInstallButton");
+  const laterBtn = document.getElementById("senamLaterButton");
+  const help = document.getElementById("senam-install-help");
+
+  if (!popup || !installBtn || !laterBtn || !help) return;
+
+  let installPrompt = null;
+
+  const isInstalled =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+  if (isInstalled) return;
+
+  if (isIOS) {
+    installBtn.textContent = "HOW TO INSTALL";
+  }
+
+  window.addEventListener("beforeinstallprompt", function(event) {
+    event.preventDefault();
+    installPrompt = event;
+    installBtn.textContent = "INSTALL APP";
+  });
+
+  function closePopup() {
+    popup.style.display = "none";
+  }
+
+  laterBtn.addEventListener("click", function() {
+    localStorage.setItem("senamPopupDismissed", Date.now());
+    closePopup();
+  });
+
+  installBtn.addEventListener("click", async function() {
+
+    if (isIOS) {
+      help.innerHTML =
+        "1. Tap the Share button in Safari.<br>" +
+        "2. Select Add to Home Screen.<br>" +
+        "3. Tap Add to install SENAM SCHOOL.";
+
+      help.style.display = "block";
+      installBtn.textContent = "FOLLOW THE INSTRUCTIONS";
+      return;
+    }
+
+    if (installPrompt) {
+      installPrompt.prompt();
+
+      const result = await installPrompt.userChoice;
+
+      if (result.outcome === "accepted") {
+        localStorage.setItem("senamAppInstalled", "yes");
+        closePopup();
+      }
+
+      installPrompt = null;
+
+    } else {
+      help.style.display = "block";
+      help.textContent =
+        "Open your browser menu and select Install app or Add to Home screen.";
+    }
+  });
+
+  window.addEventListener("appinstalled", function() {
+    localStorage.setItem("senamAppInstalled", "yes");
+    closePopup();
+  });
+
+  const dismissedAt = Number(
+    localStorage.getItem("senamPopupDismissed") || 0
+  );
+
+  const dismissedRecently =
+    Date.now() - dismissedAt < 7 * 24 * 60 * 60 * 1000;
+
+  if (
+    !dismissedRecently &&
+    localStorage.getItem("senamAppInstalled") !== "yes"
+  ) {
+    setTimeout(function() {
+      popup.style.display = "flex";
+    }, 2500);
+  }
+})();
+</script>
+<!-- SENAM APP SPLASH SCREEN -->
+<style>
+#senamSplash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  background: linear-gradient(145deg, #103824, #174d35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 25px;
+  transition: opacity 0.6s ease;
+}
+#senamSplash img {
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+  background: white;
+  border-radius: 50%;
+  padding: 8px;
+  margin-bottom: 22px;
+}
+#senamSplash h1 {
+  font-size: 25px;
+  margin: 0 0 12px;
+  letter-spacing: 1px;
+}
+#senamSplash p {
+  color: #e2bd55;
+  font-size: 15px;
+  font-style: italic;
+}
+#senamSplash .splash-line {
+  width: 65px;
+  height: 3px;
+  background: #d9a72e;
+  margin: 15px auto;
+}
+#senamSplash .splash-loading {
+  margin-top: 35px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #ddd;
+}
+</style>
+
+<div id="senamSplash">
+  <img src="/icon-192.png" alt="SENAM School Badge">
+  <h1>SENAM JUNIOR SCHOOL</h1>
+  <div class="splash-line"></div>
+  <p>Promoting a Culture of Excellence</p>
+  <div class="splash-loading">WELCOME</div>
+</div>
+
+<script>
+(function () {
+  const splash = document.getElementById("senamSplash");
+
+  function hideSplash() {
+    if (!splash) return;
+    splash.style.opacity = "0";
+    setTimeout(function () {
+      splash.style.display = "none";
+    }, 600);
+  }
+
+  window.addEventListener("load", function () {
+    setTimeout(hideSplash, 1800);
+  });
+
+  setTimeout(hideSplash, 5000);
+})();
+</script>
+
+</body>
+</html>
+
